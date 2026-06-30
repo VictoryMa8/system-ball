@@ -1,0 +1,148 @@
+:root {
+  --court: #b9772f;          /* hardwood */
+  --court-dark: #9a5f22;
+  --ink: #14213d;            /* deep navy */
+  --ink-2: #1d3a6b;
+  --ball: #ee6730;           /* basketball orange */
+  --ball-dark: #c64f1f;
+  --line: #f4ede0;           /* court lines / cream */
+  --paper: #fbf7f0;
+  --win: #2a9d5c;
+  --loss: #c0392b;
+  --gold: #f4c542;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% -10%, rgba(238, 103, 48, 0.25), transparent 45%),
+    radial-gradient(circle at 90% 0%, rgba(29, 58, 107, 0.35), transparent 40%),
+    linear-gradient(160deg, #2a2118 0%, #1a140e 100%);
+  background-attachment: fixed;
+}
+
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+
+a { color: inherit; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+button:active { transform: translateY(1px) scale(0.99); }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--ball) 0%, var(--ball-dark) 100%);
+  color: white;
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+  box-shadow: 0 6px 16px rgba(238, 103, 48, 0.4);
+}
+.btn-primary:not(:disabled):hover { box-shadow: 0 8px 22px rgba(238, 103, 48, 0.55); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--line);
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* ---- layout ---- */
+.container { width: min(960px, 92vw); margin: 0 auto; }
+
+.app-header {
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink-2) 100%);
+  border-bottom: 3px solid var(--ball);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-header .bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  color: white;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
+.brand .ball-emoji { font-size: 1.5rem; }
+.nav { display: flex; gap: 0.4rem; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.nav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.nav a.router-link-active { background: rgba(255, 255, 255, 0.14); color: white; }
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #0d1526;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+  color: var(--line);
+  font-size: 0.85rem;
+}
+.scoreboard .who { font-weight: 800; }
+.scoreboard .rec { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 800; }
+.scoreboard .pill { background: var(--ball); color: white; border-radius: 999px; padding: 0.2rem 0.6rem; font-weight: 800; font-size: 0.78rem; }
+
+main { flex: 1; padding: 2rem 0 4rem; }
+
+/* ---- cards / panels ---- */
+.panel {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.6rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+.tag.stage { background: var(--ink); color: white; }
+.tag.concept { background: rgba(238, 103, 48, 0.16); color: var(--ball-dark); }
+
+.muted { color: #5d6470; }
+.center { text-align: center; }
+
+.error {
+  background: rgba(192, 57, 43, 0.12);
+  color: var(--loss);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* fade transition */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.18s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
